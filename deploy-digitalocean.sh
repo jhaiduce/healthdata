@@ -2,7 +2,7 @@
 
 set -e
 
-numworkers=1
+numworkers=0
 
 DOTAGS=healthdata
 
