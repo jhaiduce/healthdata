@@ -61,6 +61,7 @@ openssl rsa -in nginx/ssl_production/privkey.pem -out nginx/ssl_production/privk
 
 rsync -avz -e "docker-machine ssh $host_prefix-master" nginx/*.conf :nginx
 rsync -avz -e "docker-machine ssh $host_prefix-master" etc :
+rsync -avz -e "docker-machine ssh $host_prefix-master" cron.daily/reload-nginx :/etc/cron.daily
 
 rsync -avz -e "docker-machine ssh $host_prefix-master" nginx/ssl_production/*.pem :nginx/ssl
 
