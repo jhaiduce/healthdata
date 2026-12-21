@@ -901,6 +901,7 @@ class FunctionalTests(unittest.TestCase):
                 ('date','2020-03-14'),
                 ('time','07:30'),
                 ('__end__','time:mapping'),
+                ('head_circumference','15.3'),
                 ('bust','45.5'),
                 ('under_ribcage','33.5'),
                 ('fullest_belly','35.5'),
@@ -913,6 +914,7 @@ class FunctionalTests(unittest.TestCase):
         bodymeasurements_id=json.loads(resp.text)['id']
         bodymeasurements=session.query(BodyMeasurements).filter(BodyMeasurements.id==bodymeasurements_id).one()
         self.assertEqual(bodymeasurements.time,datetime(2020,3,14,7,30))
+        self.assertEqual(bodymeasurements.head_circumference,15.3)
         self.assertEqual(bodymeasurements.bust,45.5)
         self.assertEqual(bodymeasurements.under_ribcage,33.5)
         self.assertEqual(bodymeasurements.waist,32.5)
@@ -929,6 +931,7 @@ class FunctionalTests(unittest.TestCase):
                 ('date','2020-03-14'),
                 ('time','07:35'),
                 ('__end__','time:mapping'),
+                ('head_circumference','15.3'),
                 ('bust','45.5'),
                 ('under_ribcage','33.5'),
                 ('fullest_belly','35.5'),
@@ -941,6 +944,7 @@ class FunctionalTests(unittest.TestCase):
         bodymeasurements_id=json.loads(resp.text)['id']
         bodymeasurements=session.query(BodyMeasurements).filter(BodyMeasurements.id==bodymeasurements_id).one()
         self.assertEqual(bodymeasurements.time,datetime(2020,3,14,7,35))
+        self.assertEqual(bodymeasurements.head_circumference,15.3)
         self.assertEqual(bodymeasurements.bust,45.5)
         self.assertEqual(bodymeasurements.under_ribcage,33.5)
         self.assertEqual(bodymeasurements.waist,32.5)
@@ -957,6 +961,7 @@ class FunctionalTests(unittest.TestCase):
                 ('date','2020-03-15'),
                 ('time','07:45'),
                 ('__end__','time:mapping'),
+                ('head_circumference','15.3'),
                 ('bust','43.5'),
                 ('under_ribcage','32.5'),
                 ('fullest_belly','36.5'),
@@ -970,6 +975,7 @@ class FunctionalTests(unittest.TestCase):
         transaction.commit()
         bodymeasurements=session.query(BodyMeasurements).filter(BodyMeasurements.id==bodymeasurements_id).one()
         self.assertEqual(bodymeasurements.time,datetime(2020,3,15,7,45))
+        self.assertEqual(bodymeasurements.head_circumference,15.3)
         self.assertEqual(bodymeasurements.bust,43.5)
         self.assertEqual(bodymeasurements.under_ribcage,32.5)
         self.assertEqual(bodymeasurements.fullest_belly,36.5)
@@ -987,6 +993,7 @@ class FunctionalTests(unittest.TestCase):
                 ('date','2020-03-15'),
                 ('time','07:45'),
                 ('__end__','time:mapping'),
+                ('head_circumference','15.3'),
                 ('bust','43.5'),
                 ('under_ribcage','32.5'),
                 ('fullest_belly','36.5'),

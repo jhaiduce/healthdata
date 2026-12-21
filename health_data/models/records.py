@@ -522,6 +522,7 @@ class BodyMeasurements(TimestampedRecord,IndividualRecord,Record):
     id = Column(Integer, ForeignKey('record.id'), primary_key=True)
     time = Column(DateTime)
     utcoffset = Column(Integer)
+    head_circumference = Column(Float)
     bust = Column(Float)
     under_ribcage = Column(Float)
     fullest_belly = Column(Float)

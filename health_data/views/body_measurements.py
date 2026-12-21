@@ -50,10 +50,10 @@ class BodyMeasurementsCrudViews(IndividualRecordCRUDView,CRUDView):
    model=BodyMeasurements
    schema=SQLAlchemySchemaNode(
        BodyMeasurements,
-       includes=['time','bust','under_ribcage','fullest_belly','waist','hips',notes_schema]
+       includes=['time','head_circumference','bust','under_ribcage','fullest_belly','waist','hips',notes_schema]
    )
    url_path = '/body_measurements'
-   list_display=['time','bust','under_ribcage','fullest_belly','waist','hips',notes]
+   list_display=['time','head_circumference','bust','under_ribcage','fullest_belly','waist','hips',notes]
    title='body measurements'
 
    def get_list_query(self):
@@ -61,8 +61,8 @@ class BodyMeasurementsCrudViews(IndividualRecordCRUDView,CRUDView):
        query=query.outerjoin(BodyMeasurements.notes)
        query=query.with_entities(
           BodyMeasurements.id,
-          BodyMeasurements.time,BodyMeasurements.bust,
-          BodyMeasurements.under_ribcage,
+          BodyMeasurements.time,BodyMeasurements.head_circumference,
+          BodyMeasurements.bust,BodyMeasurements.under_ribcage,
           BodyMeasurements.fullest_belly,BodyMeasurements.waist,
           BodyMeasurements.hips,Note.text)
 
@@ -100,7 +100,8 @@ class BodyMeasurementsViews(object):
         session_person=dbsession.query(Person).filter(
             Person.id==self.request.session['person_id']).first()
         query=dbsession.query(BodyMeasurements).with_entities(
-            BodyMeasurements.time, BodyMeasurements.bust,
+            BodyMeasurements.time, BodyMeasurements.head_circumference,
+            BodyMeasurements.bust,
             BodyMeasurements.under_ribcage, BodyMeasurements.waist,
             BodyMeasurements.fullest_belly, BodyMeasurements.hips
         ).filter(
