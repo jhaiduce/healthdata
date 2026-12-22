@@ -7,7 +7,7 @@ from colanderalchemy import SQLAlchemySchemaNode
 from .individual_record import IndividualRecordCRUDView
 import json
 
-from ..models.records import Temperature, Note
+from ..models.records import Temperature, TemperatureLocation, Note
 from ..models.people import Person
 
 from .header import view_with_header
@@ -49,6 +49,17 @@ def finalize_temperature_fields(event):
         else:
 
             event.obj.notes=None
+
+class TemperatureLocationCrudViews(CRUDView):
+
+    model = TemperatureLocation
+
+    schema = SQLAlchemySchemaNode(
+        TemperatureLocation,
+        includes=['name'])
+    title='temperature location'
+    url_path='/temperature_location'
+    list_display=['name']
 
 class TemperatureCrudViews(IndividualRecordCRUDView,CRUDView):
 

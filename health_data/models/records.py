@@ -234,6 +234,18 @@ class Note(TimestampedRecord,Record):
         'polymorphic_identity':'note'
     }
 
+class TemperatureLocation(Base):
+
+    __tablename__ = 'temperature_location'
+    __table_args__ = {'mysql_encrypted':'yes'}
+
+    id = Column(Integer, Sequence('temperature_location_seq'), primary_key=True)
+    name = Column(String(255), unique=True)
+
+    def __repr__(self):
+        return self.name
+
+
 class Temperature(TimestampedRecord,IndividualRecord,Record):
     __tablename__ = 'temperature'
     __table_args__ = {'mysql_encrypted':'yes'}
@@ -242,9 +254,11 @@ class Temperature(TimestampedRecord,IndividualRecord,Record):
     time = Column(DateTime)
     utcoffset = Column(Integer)
     temperature = Column(Float)
+    location_id = Column(Integer, ForeignKey('temperature_location.id'))
     notes_id=Column(Integer,ForeignKey('note.id'))
 
     notes=relationship(Note,foreign_keys=notes_id)
+    location = relationship(TemperatureLocation, foreign_keys=location_id)
 
     __mapper_args__ = {
         'polymorphic_identity':'temperature'
