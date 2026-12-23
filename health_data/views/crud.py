@@ -589,14 +589,24 @@ class CRUDView(object,metaclass=CRUDCreator):
     template_ext = '.jinja2'
     template_base_name = 'base'
     view_configurator_class = ViewConfigurator
+    additional_fields = {}
 
     def __init__(self, request):
         self.request = request
         self._action_form = None
 
     def get_addedit_form(self,request,buttons=['save','save close','delete','cancel']):
+
+        dbsession = request.dbsession
+
+        additional_fields = {
+            key: evaluator(request)
+            for key, evaluator in self.additional_fields.items()
+        }
+
         schema=self.schema.bind(
-            request=request
+            request=request,
+            **additional_fields
         )
 
         return deform.Form(schema,buttons=buttons)
