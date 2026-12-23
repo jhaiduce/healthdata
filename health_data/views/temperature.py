@@ -20,6 +20,32 @@ notes_schema = colander.SchemaNode(colander.String(),
                                    widget=deform.widget.TextAreaWidget(),
                                    missing=None)
 
+@colander.deferred
+def get_temperature_location_widget(node, kw):
+    return deform.widget.SelectWidget(values=kw['temperature_location_choices'])
+
+@colander.deferred
+def get_default_temperature_location(node, kw):
+    return 1
+
+# Location is a foreign key reference to the temperature_location table.
+# Since we only want to expose one field for location, we declare a custom
+# SchemaNode for it
+location_schema = colander.SchemaNode(colander.Integer(),
+                                   name='location',
+                                   title='Location',
+                                   widget=get_temperature_location_widget,
+                                   default=get_default_temperature_location,
+                                   missing=None)
+
+def get_temperature_location_choices(request):
+
+    dbsession = request.dbsession
+    locations = dbsession.query(TemperatureLocation)
+    location_choices = [(location.id, location.name) for location in locations]
+
+    return location_choices
+
 def notes(obj):
     """
     Return the text of a notes object (for display in the SymptomViews table)
@@ -50,6 +76,9 @@ def finalize_temperature_fields(event):
 
             event.obj.notes=None
 
+        if event.appstruct['location'] is not None:
+            event.obj.location_id = event.appstruct['location']
+
 class TemperatureLocationCrudViews(CRUDView):
 
     model = TemperatureLocation
@@ -67,7 +96,7 @@ class TemperatureCrudViews(IndividualRecordCRUDView,CRUDView):
 
     schema=SQLAlchemySchemaNode(
         Temperature,
-        includes=['date','time','temperature',notes_schema],
+        includes=['date','time','temperature',location_schema,notes_schema],
         overrides={
             'notes':{
                 'widget':deform.widget.TextAreaWidget()
@@ -76,7 +105,10 @@ class TemperatureCrudViews(IndividualRecordCRUDView,CRUDView):
     )
     title='temperature'
     url_path='/temperature'
-    list_display=['time','temperature',notes]
+    list_display=['time','temperature','location',notes]
+    additional_fields={
+        'temperature_location_choices': get_temperature_location_choices
+    }
 
     def get_list_query(self):
        query=super(TemperatureCrudViews,self).get_list_query()
