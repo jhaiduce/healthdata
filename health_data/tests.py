@@ -1039,6 +1039,7 @@ class FunctionalTests(unittest.TestCase):
                 ('time',''),
                 ('__end__','time:mapping'),
                 ('temperature','97.7'),
+                ('location','1'),
                 ('notes','test note'),
                 ('save','save')
             ]
@@ -1049,6 +1050,7 @@ class FunctionalTests(unittest.TestCase):
         temperature=session.query(Temperature).filter(Temperature.id==temperature_id).one()
         self.assertEqual(temperature.temperature,97.7)
         self.assertIsNone(temperature.time)
+        self.assertEqual(temperature.location_id, 1)
         self.assertEqual(temperature.notes.text,'test note')
 
         resp=self.testapp.post(
@@ -1059,6 +1061,7 @@ class FunctionalTests(unittest.TestCase):
                 ('time','07:45'),
                 ('__end__','time:mapping'),
                 ('temperature','97.7'),
+                ('location','2'),
                 ('save','save')
             ]
         )
@@ -1067,6 +1070,7 @@ class FunctionalTests(unittest.TestCase):
         self.assertEqual(resp.location,edit_url.format(temperature_id))
         temperature=session.query(Temperature).filter(Temperature.id==temperature_id).one()
         self.assertEqual(temperature.temperature,97.7)
+        self.assertEqual(temperature.location_id, 2)
         self.assertEqual(temperature.time,datetime(2019,10,29,7,45))
 
         resp=self.testapp.post(
@@ -1077,6 +1081,7 @@ class FunctionalTests(unittest.TestCase):
                 ('time','07:13'),
                 ('__end__','time:mapping'),
                 ('temperature','97.4'),
+                ('location','1'),
                 ('save','save')
             ]
         )
@@ -1086,6 +1091,7 @@ class FunctionalTests(unittest.TestCase):
         transaction.commit()
         temperature=session.query(Temperature).filter(Temperature.id==temperature_id).one()
         self.assertEqual(temperature.temperature,97.4)
+        self.assertEqual(temperature.location_id, 1)
         self.assertEqual(temperature.time,datetime(2019,10,29,7,13))
 
         resp=self.testapp.get(table_url)
@@ -1099,6 +1105,7 @@ class FunctionalTests(unittest.TestCase):
                 ('time','07:13'),
                 ('__end__','time:mapping'),
                 ('temperature','97.4'),
+                ('location','1'),
                 ('delete','delete')
             ]
         )
