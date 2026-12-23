@@ -12,7 +12,7 @@ from ..models.people import Person
 
 from .header import view_with_header
 
-# Notes is a foreign key reference to the symptomtype table. Since we
+# Notes is a foreign key reference to the notes table. Since we
 # only want to expose one field of notes, we declare a custom SchemaNode
 # for it
 notes_schema = colander.SchemaNode(colander.String(),
